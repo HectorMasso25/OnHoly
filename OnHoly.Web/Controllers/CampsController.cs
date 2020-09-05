@@ -21,7 +21,9 @@ namespace OnHoly.Web.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Camps.ToListAsync());
+            return View(await _context.Camps
+                .Include(c => c.Districts)
+                .ToListAsync());
         }
 
         public async Task<IActionResult> Details(int? id)
@@ -31,7 +33,9 @@ namespace OnHoly.Web.Controllers
                 return NotFound();
             }
 
-            var camp = await _context.Camps
+            Camp camp = await _context.Camps
+                .Include(c => c.Districts)
+                .ThenInclude(d => d.Churches)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (camp == null)
             {
@@ -97,7 +101,7 @@ namespace OnHoly.Web.Controllers
             return View(camp);
         }
 
-       
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Camp camp)
@@ -106,15 +110,16 @@ namespace OnHoly.Web.Controllers
             {
                 return NotFound();
             }
-
             if (ModelState.IsValid)
             {
                 try
                 {
                     _context.Update(camp);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateException dbUpdateException)
+
                 {
                     if (dbUpdateException.InnerException.Message.Contains("duplicate"))
                     {
@@ -130,12 +135,12 @@ namespace OnHoly.Web.Controllers
                 {
                     ModelState.AddModelError(string.Empty, exception.Message);
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(camp);
         }
 
-       
+
+
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -157,10 +162,62 @@ namespace OnHoly.Web.Controllers
             
         }
 
-
-        private bool CampExists(int id)
+        public async Task<IActionResult> AddDistrict(int? id)
         {
-            return _context.Camps.Any(e => e.Id == id);
+            if (id == null)
+            {
+                return NotFound();
+            }
+            Camp country = await _context.Camps.FindAsync(id);
+            if (country == null)
+            {
+                return NotFound();
+            }
+            District model = new District { IdCamp = country.Id };
+            return View(model);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddDistrict(District district)
+        {
+            if (ModelState.IsValid)
+            {
+                Camp camp = await _context.Camps
+                .Include(c => c.Districts)
+                .FirstOrDefaultAsync(c => c.Id == district.IdCamp);
+                if (camp == null)
+                {
+                    return NotFound();
+                }
+                try
+                {
+                    district.Id = 0;
+                    camp.Districts.Add(district);
+                    _context.Update(camp);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction($"{nameof(Details)}/{camp.Id}");
+                }
+                catch (DbUpdateException dbUpdateException)
+                {
+                    if (dbUpdateException.InnerException.Message.Contains("duplicate"))
+                    {
+                        ModelState.AddModelError(string.Empty, "There are a record with the same name.");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty,
+                        dbUpdateException.InnerException.Message);
+                    }
+                }
+                catch (Exception exception)
+                {
+                    ModelState.AddModelError(string.Empty, exception.Message);
+                }
+            }
+            return View(district);
+        }
+
+
     }
 }

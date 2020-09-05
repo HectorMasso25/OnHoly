@@ -10,6 +10,11 @@ namespace OnHoly.Web.Data
         }
         public DbSet<Camp> Camps { get; set; }
 
+        public DbSet<Church> Churches { get; set; }
+
+        public DbSet<District> Districts { get; set; }
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -17,6 +22,16 @@ namespace OnHoly.Web.Data
             modelBuilder.Entity<Camp>()
                 .HasIndex(t => t.Name)
                 .IsUnique();
+
+            modelBuilder.Entity<Church>()
+                .HasIndex(t => t.Name)
+                .IsUnique();
+
+            modelBuilder.Entity<District>()
+                .HasIndex(t => t.Name)
+                .IsUnique();
+
+
         }
     }
 }
