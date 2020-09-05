@@ -46,7 +46,7 @@
                             </th>
                             <th>
                                 @Html.DisplayNameFor(model =>
-                                model.Districts.FirstOrDefault().CitiesNumber)
+                                model.Districts.FirstOrDefault().ChurchesNumber)
                             </th>
                             <th></th>
                         </tr>
@@ -59,7 +59,7 @@
                                     @Html.DisplayFor(modelItem => item.Name)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.CitiesNumber)
+                                    @Html.DisplayFor(modelItem => item.ChurchesNumber)
                                 </td>
                                 <td>
                                     <a asp-action="EditDistrict" asp-route-id="@item.Id" class="btn btn-warning"><i class="glyphicon glyphicon-pencil"></i></a>
@@ -84,7 +84,7 @@ $(document).ready(function () {
 $('#MyTable').DataTable();
 // Delete item
         sc_deleteDialog.openModal('deleteItem', true, 'btnYesDelete',
-'/Countries/DeleteDistrict/', false);
+'/Camps/DeleteDistrict/', false);
 });
     </script>
 }

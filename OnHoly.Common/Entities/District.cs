@@ -17,7 +17,7 @@ namespace OnHoly.Common.Entities
         public ICollection<Church> Churches { get; set; }
 
         [DisplayName("Churches Number")]
-        public int CitiesNumber => Churches == null ? 0 : Churches.Count;
+        public int ChurchesNumber => Churches == null ? 0 : Churches.Count;
 
         [JsonIgnore]
         [NotMapped]
