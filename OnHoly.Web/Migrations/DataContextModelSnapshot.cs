@@ -83,6 +83,24 @@ namespace OnHoly.Web.Migrations
                     b.ToTable("Districts");
                 });
 
+            modelBuilder.Entity("OnHoly.Common.Entities.Profession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Professions");
+                });
+
             modelBuilder.Entity("OnHoly.Common.Entities.Church", b =>
                 {
                     b.HasOne("OnHoly.Common.Entities.District", "District")

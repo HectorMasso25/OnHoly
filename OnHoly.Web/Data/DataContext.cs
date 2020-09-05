@@ -14,6 +14,8 @@ namespace OnHoly.Web.Data
 
         public DbSet<District> Districts { get; set; }
 
+        public DbSet<Profession> Professions { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -36,8 +38,10 @@ namespace OnHoly.Web.Data
                 dt.HasOne(d => d.Camp).WithMany(c => c.Districts).OnDelete(DeleteBehavior.Cascade);
             });
 
+            modelBuilder.Entity<Profession>()
+            .HasIndex(t => t.Name)
+            .IsUnique();
 
-           
 
         }
     }

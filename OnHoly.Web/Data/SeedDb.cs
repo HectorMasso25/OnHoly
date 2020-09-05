@@ -18,7 +18,33 @@ namespace OnHoly.Web.Data
         {
             await _context.Database.EnsureCreatedAsync();
             await CheckCampsAsync();
+            await CheckProfessionAsync();
         }
+
+        private async Task CheckProfessionAsync()
+        {
+            if (!_context.Professions.Any())
+            {
+                _context.Professions.Add(new Profession
+                {
+                    Name = "Profesor"
+                });
+                _context.Professions.Add(new Profession
+                {
+                    Name = "Carnicero"
+                });
+                _context.Professions.Add(new Profession
+                {
+                    Name = "Mecanico"
+                });
+                _context.Professions.Add(new Profession
+                {
+                    Name = "Doctor"
+                });
+                await _context.SaveChangesAsync();
+            }
+        }
+
         private async Task CheckCampsAsync()
         {
             if (!_context.Camps.Any())
