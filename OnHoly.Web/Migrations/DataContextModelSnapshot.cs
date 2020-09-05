@@ -53,8 +53,9 @@ namespace OnHoly.Web.Migrations
 
                     b.HasIndex("DistrictId");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                    b.HasIndex("Name", "DistrictId")
+                        .IsUnique()
+                        .HasFilter("[DistrictId] IS NOT NULL");
 
                     b.ToTable("Churches");
                 });
@@ -75,24 +76,27 @@ namespace OnHoly.Web.Migrations
 
                     b.HasIndex("CampId");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                    b.HasIndex("Name", "CampId")
+                        .IsUnique()
+                        .HasFilter("[CampId] IS NOT NULL");
 
                     b.ToTable("Districts");
                 });
 
             modelBuilder.Entity("OnHoly.Common.Entities.Church", b =>
                 {
-                    b.HasOne("OnHoly.Common.Entities.District")
+                    b.HasOne("OnHoly.Common.Entities.District", "District")
                         .WithMany("Churches")
-                        .HasForeignKey("DistrictId");
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("OnHoly.Common.Entities.District", b =>
                 {
-                    b.HasOne("OnHoly.Common.Entities.Camp")
+                    b.HasOne("OnHoly.Common.Entities.Camp", "Camp")
                         .WithMany("Districts")
-                        .HasForeignKey("CampId");
+                        .HasForeignKey("CampId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 #pragma warning restore 612, 618
         }

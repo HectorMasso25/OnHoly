@@ -22,5 +22,9 @@ namespace OnHoly.Common.Entities
         [JsonIgnore]
         [NotMapped]
         public int IdCamp { get; set; }
+
+        [JsonIgnore]
+        public Camp Camp { get; set; }
+
     }
 }

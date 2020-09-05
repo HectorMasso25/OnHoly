@@ -19,18 +19,25 @@ namespace OnHoly.Web.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Camp>()
-                .HasIndex(t => t.Name)
-                .IsUnique();
+            modelBuilder.Entity<Camp>(cp =>
+            {
+                cp.HasIndex("Name").IsUnique();
+                cp.HasMany(c => c.Districts).WithOne(d => d.Camp).OnDelete(DeleteBehavior.Cascade);
+            });
 
-            modelBuilder.Entity<Church>()
-                .HasIndex(t => t.Name)
-                .IsUnique();
+            modelBuilder.Entity<Church>(ch =>
+            {
+                ch.HasIndex("Name", "DistrictId").IsUnique();
+                ch.HasOne(c => c.District).WithMany(d => d.Churches).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<District>(dt =>
+            {
+                dt.HasIndex("Name", "CampId").IsUnique();
+                dt.HasOne(d => d.Camp).WithMany(c => c.Districts).OnDelete(DeleteBehavior.Cascade);
+            });
 
-            modelBuilder.Entity<District>()
-                .HasIndex(t => t.Name)
-                .IsUnique();
 
+           
 
         }
     }
