@@ -47,6 +47,7 @@ namespace OnHoly.Web.Helpers
         {
             return await _context.Users
             .Include(u => u.Church)
+            .Include(u => u.Profession)
             .FirstOrDefaultAsync(u => u.Email == email);
         }
         public async Task<bool> IsUserInRoleAsync(User user, string roleName)
@@ -112,7 +113,6 @@ namespace OnHoly.Web.Helpers
         {
             return await _context.Users
             .Include(u => u.Church)
-            .Include(u => u.Profession)
             .FirstOrDefaultAsync(u => u.Id == userId.ToString());
         }
 

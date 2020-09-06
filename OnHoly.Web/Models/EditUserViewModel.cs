@@ -30,8 +30,8 @@ namespace OnHoly.Web.Models
         public Guid ImageId { get; set; }
         [Display(Name = "Image")]
         public string ImageFullPath => ImageId == Guid.Empty
-        ? $"https://OnSalemasso.azurewebsites.net/images/noimage.png"
-        : $"https://onsalemasso.blob.core.windows.net/users/{ImageId}";
+        ? $"https://localhost:44330//images/noimage.png"
+        : $"https://onholy.blob.core.windows.net/users/{ImageId}";
         [Display(Name = "Image")]
         public IFormFile ImageFile { get; set; }
 

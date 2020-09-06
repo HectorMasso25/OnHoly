@@ -84,7 +84,9 @@ namespace OnHoly.Web.Controllers
                 {
                     imageId = await _blobHelper.UploadBlobAsync(model.ImageFile, "users");
                 }
+
                 User user = await _userHelper.AddUserAsync(model, imageId, UserType.User);
+
                 if (user == null)
                 {
                     ModelState.AddModelError(string.Empty, "This email is already used.");
@@ -113,7 +115,7 @@ namespace OnHoly.Web.Controllers
             model.Professions = _combosHelper.GetComboProfessions();
             return View(model);
         }
-        public JsonResult GetDistrict(int campId)
+        public JsonResult GetDistricts(int campId)
         {
             Camp camp = _context.Camps
             .Include(c => c.Districts)
@@ -124,7 +126,7 @@ namespace OnHoly.Web.Controllers
             }
             return Json(camp.Districts.OrderBy(d => d.Name));
         }
-        public JsonResult GetChurch(int districtId)
+        public JsonResult GetChurches(int districtId)
         {
             District district = _context.Districts
             .Include(d => d.Churches)
