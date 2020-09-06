@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OnHoly.Common.Entities;
 using OnHoly.Web.Data;
+using System;
+using System.Threading.Tasks;
 
 namespace OnHoly.Web.Controllers
 {
+    [Authorize(Roles = "Admin")]
+
     public class ProfessionsController : Controller
     {
         private readonly DataContext _context;
@@ -24,7 +24,7 @@ namespace OnHoly.Web.Controllers
             return View(await _context.Professions.ToListAsync());
         }
 
-       
+
 
         public IActionResult Create()
         {
@@ -81,7 +81,7 @@ namespace OnHoly.Web.Controllers
             return View(profession);
         }
 
-      
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Profession profession)
@@ -138,9 +138,9 @@ namespace OnHoly.Web.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
 
-            
+
         }
 
-        
+
     }
 }

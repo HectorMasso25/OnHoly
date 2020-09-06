@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using OnHoly.Common.Entities;
 using OnHoly.Web.Data;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace OnHoly.Web.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class CampsController : Controller
     {
         private readonly DataContext _context;
@@ -45,13 +45,13 @@ namespace OnHoly.Web.Controllers
             return View(camp);
         }
 
-      
+
         public IActionResult Create()
         {
             return View(new Camp());
         }
 
-       
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Camp camp)
@@ -60,8 +60,8 @@ namespace OnHoly.Web.Controllers
             {
                 try
                 {
-                    
-                   _context.Add(camp);
+
+                    _context.Add(camp);
                     await _context.SaveChangesAsync();
                     return RedirectToAction(nameof(Index));
                 }
@@ -161,7 +161,7 @@ namespace OnHoly.Web.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
 
-            
+
         }
 
         public async Task<IActionResult> AddDistrict(int? id)

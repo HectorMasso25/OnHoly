@@ -1,4 +1,7 @@
 ﻿using OnHoly.Common.Entities;
+using OnHoly.Common.Enums;
+using OnHoly.Web.Data.Entities;
+using OnHoly.Web.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +12,12 @@ namespace OnHoly.Web.Data
     public class SeedDb
     {
         private readonly DataContext _context;
-        public SeedDb(DataContext context)
+        private readonly IUserHelper _userHelper;
+
+        public SeedDb(DataContext context, IUserHelper userHelper)
         {
             _context = context;
+            _userHelper = userHelper;
         }
 
         public async Task SeedAsync()
@@ -19,6 +25,45 @@ namespace OnHoly.Web.Data
             await _context.Database.EnsureCreatedAsync();
             await CheckCampsAsync();
             await CheckProfessionAsync();
+            await CheckRolesAsync();
+            await CheckUserAsync("0125", "Hector", "Masso", "hectormasso@hotmail.com", "3112155203", "Calle Luna Calle Sol", UserType.Admin);
+
+        }
+
+        private async Task CheckRolesAsync()
+        {
+            await _userHelper.CheckRoleAsync(UserType.Admin.ToString());
+            await _userHelper.CheckRoleAsync(UserType.User.ToString());
+        }
+        private async Task<User> CheckUserAsync(
+        string document,
+        string firstName,
+        string lastName,
+        string email,
+        string phone,
+        string address,
+        UserType userType)
+        {
+            User user = await _userHelper.GetUserAsync(email);
+            if (user == null)
+            {
+                user = new User
+                {
+                    FirstName = firstName,
+                    LastName = lastName,
+                    Email = email,
+                    UserName = email,
+                    PhoneNumber = phone,
+                    Address = address,
+                    Document = document,
+                    Church = _context.Churches.FirstOrDefault(),
+                    Profession = _context.Professions.FirstOrDefault(),
+                    UserType = userType
+                };
+                await _userHelper.AddUserAsync(user, "123456");
+                await _userHelper.AddUserToRoleAsync(user, userType.ToString());
+            }
+            return user;
         }
 
         private async Task CheckProfessionAsync()
