@@ -25,6 +25,15 @@ namespace OnHoly.Web.Controllers
                 .Include(c => c.Districts)
                 .ToListAsync());
         }
+        public async Task<ActionResult> userList()
+        {
+            return View(await _context.Users
+                .Include(c => c.Church)
+                .ThenInclude(d=> d.District)
+                .ThenInclude(a => a.Camp)
+                .Include(p =>p.Profession)
+                .ToListAsync());
+        }
 
         public async Task<IActionResult> Details(int? id)
         {
