@@ -26,7 +26,7 @@ namespace OnHoly.Web.Data
             await CheckCampsAsync();
             await CheckProfessionAsync();
             await CheckRolesAsync();
-            await CheckUserAsync("0125", "Hector", "Masso", "hectormasso@hotmail.com", "3112155203", "Calle Luna Calle Sol", UserType.Admin);
+            await CheckUserAsync("0001", "Admin", "ITM", "admin@yopmail.com", "300 111 0000", "Calle Luna Calle Sol", UserType.Admin);
 
         }
 
@@ -62,6 +62,10 @@ namespace OnHoly.Web.Data
                 };
                 await _userHelper.AddUserAsync(user, "123456");
                 await _userHelper.AddUserToRoleAsync(user, userType.ToString());
+
+                string token = await _userHelper.GenerateEmailConfirmationTokenAsync(user);
+                await _userHelper.ConfirmEmailAsync(user, token);
+
             }
             return user;
         }
