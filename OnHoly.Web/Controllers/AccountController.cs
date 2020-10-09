@@ -103,7 +103,7 @@ namespace OnHoly.Web.Controllers
                 string myToken = await _userHelper.GenerateEmailConfirmationTokenAsync(user);
                 string tokenLink = Url.Action("ConfirmEmail", "Account", new
                 {
-                    
+
                     userid = user.Id,
                     token = myToken
                 }, protocol: HttpContext.Request.Scheme);
@@ -117,6 +117,17 @@ namespace OnHoly.Web.Controllers
                     return View(model);
                 }
                 ModelState.AddModelError(string.Empty, response.Message);
+                //LoginViewModel loginViewModel = new LoginViewModel
+                //{
+                //    Password = model.Password,
+                //    RememberMe = false,
+                //    Username = model.Username
+                //};
+                //var result2 = await _userHelper.LoginAsync(loginViewModel);
+                //if (result2.Succeeded)
+                //{
+                //    return RedirectToAction("Index", "Home");
+                //}
 
             }
 
