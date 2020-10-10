@@ -20,6 +20,8 @@ namespace OnHoly.Web.Data
         public DbSet<Profession> Professions { get; set; }
 
 
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -45,6 +47,8 @@ namespace OnHoly.Web.Data
             .HasIndex(t => t.Name)
             .IsUnique();
 
+           
+            
 
         }
     }

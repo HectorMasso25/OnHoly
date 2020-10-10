@@ -27,13 +27,17 @@ namespace OnHoly.Web.Data
             await CheckProfessionAsync();
             await CheckRolesAsync();
             await CheckUserAsync("0001", "Admin", "ITM", "admin@yopmail.com", "300 111 0000", "Calle Luna Calle Sol", UserType.Admin);
+            await CheckUserAsync("0002", "Member", "ITM", "memberonholy@yopmail.com", "300 222 0000", "Calle Luna Calle Sol", UserType.Member);
+            await CheckUserAsync("0003", "Teacher", "ITM", "teacheronholy@yopmail.com", "300 333 0000", "Calle Luna Calle Sol", UserType.Teacher);
+
 
         }
 
         private async Task CheckRolesAsync()
         {
             await _userHelper.CheckRoleAsync(UserType.Admin.ToString());
-            await _userHelper.CheckRoleAsync(UserType.User.ToString());
+            await _userHelper.CheckRoleAsync(UserType.Member.ToString());
+            await _userHelper.CheckRoleAsync(UserType.Teacher.ToString());
         }
         private async Task<User> CheckUserAsync(
         string document,

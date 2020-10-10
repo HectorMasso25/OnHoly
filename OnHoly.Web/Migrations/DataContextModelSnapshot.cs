@@ -153,7 +153,7 @@ namespace OnHoly.Web.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("DistrictId");
+                    b.Property<int>("DistrictId");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -164,8 +164,7 @@ namespace OnHoly.Web.Migrations
                     b.HasIndex("DistrictId");
 
                     b.HasIndex("Name", "DistrictId")
-                        .IsUnique()
-                        .HasFilter("[DistrictId] IS NOT NULL");
+                        .IsUnique();
 
                     b.ToTable("Churches");
                 });
@@ -176,7 +175,7 @@ namespace OnHoly.Web.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("CampId");
+                    b.Property<int>("CampId");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -187,8 +186,7 @@ namespace OnHoly.Web.Migrations
                     b.HasIndex("CampId");
 
                     b.HasIndex("Name", "CampId")
-                        .IsUnique()
-                        .HasFilter("[CampId] IS NOT NULL");
+                        .IsUnique();
 
                     b.ToTable("Districts");
                 });
@@ -209,6 +207,45 @@ namespace OnHoly.Web.Migrations
                         .IsUnique();
 
                     b.ToTable("Professions");
+                });
+
+            modelBuilder.Entity("OnHoly.Web.Data.Entities.Assistance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<bool>("IsPresent");
+
+                    b.Property<int>("MeetingId");
+
+                    b.Property<string>("UserId")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeetingId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Assistance");
+                });
+
+            modelBuilder.Entity("OnHoly.Web.Data.Entities.Meeting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("ChurchId");
+
+                    b.Property<DateTime>("Date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId");
+
+                    b.ToTable("Meeting");
                 });
 
             modelBuilder.Entity("OnHoly.Web.Data.Entities.User", b =>
@@ -261,7 +298,7 @@ namespace OnHoly.Web.Migrations
 
                     b.Property<bool>("PhoneNumberConfirmed");
 
-                    b.Property<int?>("ProfessionId");
+                    b.Property<int>("ProfessionId");
 
                     b.Property<string>("SecurityStamp");
 
@@ -350,15 +387,37 @@ namespace OnHoly.Web.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
                 });
 
+            modelBuilder.Entity("OnHoly.Web.Data.Entities.Assistance", b =>
+                {
+                    b.HasOne("OnHoly.Web.Data.Entities.Meeting", "Meeting")
+                        .WithMany("Assistances")
+                        .HasForeignKey("MeetingId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("OnHoly.Web.Data.Entities.User", "User")
+                        .WithMany("Assistances")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("OnHoly.Web.Data.Entities.Meeting", b =>
+                {
+                    b.HasOne("OnHoly.Common.Entities.Church", "Church")
+                        .WithMany("Meetings")
+                        .HasForeignKey("ChurchId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
             modelBuilder.Entity("OnHoly.Web.Data.Entities.User", b =>
                 {
                     b.HasOne("OnHoly.Common.Entities.Church", "Church")
-                        .WithMany()
+                        .WithMany("Users")
                         .HasForeignKey("ChurchId");
 
                     b.HasOne("OnHoly.Common.Entities.Profession", "Profession")
-                        .WithMany()
-                        .HasForeignKey("ProfessionId");
+                        .WithMany("Users")
+                        .HasForeignKey("ProfessionId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 #pragma warning restore 612, 618
         }

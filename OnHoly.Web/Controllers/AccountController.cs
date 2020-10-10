@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OnHoly.Common.Entities;
@@ -89,7 +90,7 @@ namespace OnHoly.Web.Controllers
                     imageId = await _blobHelper.UploadBlobAsync(model.ImageFile, "users");
                 }
 
-                User user = await _userHelper.AddUserAsync(model, imageId, UserType.User);
+                User user = await _userHelper.AddUserAsync(model, imageId, UserType.Member);
 
                 if (user == null)
                 {
@@ -336,6 +337,95 @@ namespace OnHoly.Web.Controllers
                 return View(model);
             }
             ViewBag.Message = "User not found.";
+            return View(model);
+        }
+
+        //TODO corregir esta autorización
+        [HttpGet]
+        public async Task<ActionResult> MembersList()
+        {
+            return View(await _context.Users
+                .Include(c => c.Church)
+                .ThenInclude(d => d.District)
+                .ThenInclude(a => a.Camp)
+                .Include(p => p.Profession).Where(d => d.UserType == UserType.Member)
+                .ToListAsync());
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<ActionResult> TeachersList()
+        {
+            return View(await _context.Users
+                .Include(c => c.Church)
+                .ThenInclude(d => d.District)
+                .ThenInclude(a => a.Camp)
+                .Include(p => p.Profession).Where(d => d.UserType == UserType.Teacher)
+                .ToListAsync());
+        }
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public IActionResult CreateTeachers()
+        {
+            AddUserViewModel model = new AddUserViewModel
+            {
+                Camps = _combosHelper.GetComboCamps(),
+                Districts = _combosHelper.GetComboDistricts(0),
+                Churches = _combosHelper.GetComboChurches(0),
+                Professions = _combosHelper.GetComboProfessions(),
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateTeachers(AddUserViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                Guid imageId = Guid.Empty;
+                if (model.ImageFile != null)
+                {
+                    imageId = await _blobHelper.UploadBlobAsync(model.ImageFile, "users");
+                }
+
+                User user = await _userHelper.AddUserAsync(model, imageId, UserType.Teacher);
+
+                if (user == null)
+                {
+                    ModelState.AddModelError(string.Empty, "This email is already used.");
+                    model.Camps = _combosHelper.GetComboCamps();
+                    model.Districts = _combosHelper.GetComboDistricts(model.CampId);
+                    model.Churches = _combosHelper.GetComboChurches(model.DistrictId);
+                    model.Professions = _combosHelper.GetComboProfessions();
+                    return View(model);
+                }
+
+                string myToken = await _userHelper.GenerateEmailConfirmationTokenAsync(user);
+                string tokenLink = Url.Action("ConfirmEmail", "Account",
+                    new
+                    {
+                        userid = user.Id,
+                        token = myToken
+                    }, 
+                    protocol: HttpContext.Request.Scheme);
+                    Response response = _mailHelper.SendMail
+                    (model.Username,
+                    "Email confirmation", $"<h1>Email Confirmation</h1>" +
+                    $"To allow the user, " + $"plase click in this link:</br></br><a href = \"{tokenLink}\">Confirm Email</a>");
+
+                if (response.IsSuccess)
+                {
+                    ViewBag.Message = "The instructions to allow your user has been sent to email.";
+                    return View(model);
+                }
+                ModelState.AddModelError(string.Empty, response.Message);
+            }
+
+            model.Camps = _combosHelper.GetComboCamps();
+            model.Districts = _combosHelper.GetComboDistricts(model.CampId);
+            model.Churches = _combosHelper.GetComboChurches(model.DistrictId);
+            model.Professions = _combosHelper.GetComboProfessions();
             return View(model);
         }
     }

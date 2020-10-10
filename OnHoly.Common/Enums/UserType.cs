@@ -6,7 +6,8 @@ namespace OnHoly.Common.Enums
 {
     public enum UserType
     {
-        Admin,
-        User
+        Admin, 
+        Teacher, 
+        Member
     }
 }
