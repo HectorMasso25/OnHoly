@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using OnHoly.Common.Entities;
 using OnHoly.Web.Data.Entities;
 
 namespace OnHoly.Web.Data
@@ -19,7 +18,7 @@ namespace OnHoly.Web.Data
 
         public DbSet<Profession> Professions { get; set; }
 
-
+        public DbSet<Meeting> Meetings { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -47,8 +46,12 @@ namespace OnHoly.Web.Data
             .HasIndex(t => t.Name)
             .IsUnique();
 
-           
-            
+            modelBuilder.Entity<Meeting>(mt =>
+            {
+                mt.HasIndex("Date").IsUnique();
+                mt.HasMany(c => c.Assistances).WithOne(d => d.Meeting).OnDelete(DeleteBehavior.Cascade);
+            });
+          
 
         }
     }

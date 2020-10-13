@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace OnHoly.Web.Data.Entities
 {
@@ -10,13 +6,13 @@ namespace OnHoly.Web.Data.Entities
     {
         public int Id { get; set; }
 
-        [Required] 
+        [Required]
         public User User { get; set; }
-        
-        [Required] 
+
+        [Required]
         public Meeting Meeting { get; set; }
-    
-        [Display(Name = "Is Present")] 
+
+        [Display(Name = "Is Present")]
         public bool IsPresent { get; set; }
     }
 }

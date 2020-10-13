@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using OnHoly.Common.Entities;
 using OnHoly.Web.Data;
+using OnHoly.Web.Data.Entities;
 using System;
 using System.Threading.Tasks;
 

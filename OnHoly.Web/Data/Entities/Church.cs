@@ -1,10 +1,9 @@
 ﻿using Newtonsoft.Json;
-using OnHoly.Web.Data.Entities;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace OnHoly.Common.Entities
+namespace OnHoly.Web.Data.Entities
 {
     public class Church
     {
@@ -26,9 +25,9 @@ namespace OnHoly.Common.Entities
         [JsonIgnore]
         public ICollection<User> Users { get; set; }
 
-        [JsonIgnore] 
+        [JsonIgnore]
         public ICollection<Meeting> Meetings { get; set; }
-        
+
         [Display(Name = "# Users")]
         public int UsersNumber => Users == null ? 0 : Users.Count;
     }

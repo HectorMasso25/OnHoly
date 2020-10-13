@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using OnHoly.Common.Entities;
 using OnHoly.Common.Enums;
 using OnHoly.Common.Responses;
 using OnHoly.Web.Data;
@@ -147,8 +146,8 @@ namespace OnHoly.Web.Controllers
             User user = await _userHelper.GetUserAsync(new Guid(userId));
             if (user == null)
             {
-                
-            return NotFound();
+
+                return NotFound();
             }
             IdentityResult result = await _userHelper.ConfirmEmailAsync(user, token);
             if (!result.Succeeded)
@@ -300,7 +299,7 @@ namespace OnHoly.Web.Controllers
                 if (user == null)
                 {
                     ModelState.AddModelError(string.Empty, "The email doesn't correspont to a registered user.");
-                return View(model);
+                    return View(model);
                 }
                 string myToken = await _userHelper.GeneratePasswordResetTokenAsync(user);
                 string link = Url.Action(
@@ -341,18 +340,34 @@ namespace OnHoly.Web.Controllers
         }
 
         //TODO corregir esta autorización
+
         [HttpGet]
         public async Task<ActionResult> MembersList()
         {
-            return View(await _context.Users
-                .Include(c => c.Church)
-                .ThenInclude(d => d.District)
-                .ThenInclude(a => a.Camp)
-                .Include(p => p.Profession).Where(d => d.UserType == UserType.Member)
-                .ToListAsync());
+            User user = await _userHelper.GetUserAsync(User.Identity.Name);
+            string church = user.Church.Name.ToString();
+
+            if (User.IsInRole("Admin"))
+            {
+                return View(await _context.Users
+                    .Include(c => c.Church)
+                    .ThenInclude(d => d.District)
+                    .ThenInclude(a => a.Camp)
+                    .Include(p => p.Profession).Where(d => d.UserType == UserType.Member)
+                    .ToListAsync());
+            }
+            else
+            {
+                return View(await _context.Users
+                      .Include(c => c.Church)
+                      .ThenInclude(d => d.District)
+                      .ThenInclude(a => a.Camp)
+                      .Include(p => p.Profession).Where(d => d.Church.Name == church)
+                      .ToListAsync());
+            }
         }
 
-        [Authorize(Roles = "Admin")]
+       //TODO corregir autorizacion
         [HttpGet]
         public async Task<ActionResult> TeachersList()
         {
@@ -363,7 +378,7 @@ namespace OnHoly.Web.Controllers
                 .Include(p => p.Profession).Where(d => d.UserType == UserType.Teacher)
                 .ToListAsync());
         }
-        [Authorize(Roles = "Admin")]
+        //TODO corregir autorizacion
         [HttpGet]
         public IActionResult CreateTeachers()
         {
@@ -407,12 +422,12 @@ namespace OnHoly.Web.Controllers
                     {
                         userid = user.Id,
                         token = myToken
-                    }, 
+                    },
                     protocol: HttpContext.Request.Scheme);
-                    Response response = _mailHelper.SendMail
-                    (model.Username,
-                    "Email confirmation", $"<h1>Email Confirmation</h1>" +
-                    $"To allow the user, " + $"plase click in this link:</br></br><a href = \"{tokenLink}\">Confirm Email</a>");
+                Response response = _mailHelper.SendMail
+                (model.Username,
+                "Email confirmation", $"<h1>Email Confirmation</h1>" +
+                $"To allow the user, " + $"plase click in this link:</br></br><a href = \"{tokenLink}\">Confirm Email</a>");
 
                 if (response.IsSuccess)
                 {

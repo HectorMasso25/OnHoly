@@ -1,8 +1,6 @@
-﻿using OnHoly.Common.Entities;
-using OnHoly.Common.Enums;
+﻿using OnHoly.Common.Enums;
 using OnHoly.Web.Data.Entities;
 using OnHoly.Web.Helpers;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -125,7 +123,7 @@ namespace OnHoly.Web.Data
                                 new Church { Name = "Iglesia 4" }
                             }
                         },
-                        
+
                     }
                 });
                 _context.Camps.Add(new Camp
@@ -182,7 +180,7 @@ namespace OnHoly.Web.Data
                 });
                 await _context.SaveChangesAsync();
             }
-        } 
+        }
     }
 
 }

@@ -33,14 +33,23 @@
                     <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
                     <li><a asp-area="" asp-controller="Home" asp-action="About">About</a></li>
                     <li><a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a></li>
-                    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+
+                    @if (User.Identity.IsAuthenticated)
                     {
-
-                        <li><a asp-area="" asp-controller="Camps" asp-action="Index">Camps</a></li>
-                        <li><a asp-area="" asp-controller="Professions" asp-action="Index">Professions</a></li>
                         <li><a asp-area="" asp-controller="Account" asp-action="MembersList">Members</a></li>
-                        <li><a asp-area="" asp-controller="Account" asp-action="TeachersList">Teachers</a></li>
-
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li><a asp-area="" asp-controller="Camps" asp-action="Index">Camps</a></li>
+                            <li><a asp-area="" asp-controller="Professions" asp-action="Index">Professions</a></li>
+                        }
+                        @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                        {
+                            <li><a asp-area="" asp-controller="Account" asp-action="TeachersList">Teachers</a></li>
+                        }
+                        @if (User.IsInRole("Member") || User.IsInRole("Teacher"))
+                        {
+                            <li><a asp-area="" asp-controller="Meetings" asp-action="Index">Meetings</a></li>
+                        }
                     }
                 </ul>
                 <ul class="nav navbar-nav navbar-right">

@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 
-namespace OnHoly.Common.Entities
+namespace OnHoly.Web.Data.Entities
 {
     public class Camp
     {

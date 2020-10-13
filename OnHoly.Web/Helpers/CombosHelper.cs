@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using OnHoly.Common.Entities;
 using OnHoly.Web.Data;
+using OnHoly.Web.Data.Entities;
 using System.Collections.Generic;
 using System.Linq;
 
