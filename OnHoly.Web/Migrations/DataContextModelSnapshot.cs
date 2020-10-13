@@ -227,7 +227,10 @@ namespace OnHoly.Web.Migrations
 
                     b.HasIndex("ChurchId");
 
-                    b.ToTable("Meeting");
+                    b.HasIndex("Date")
+                        .IsUnique();
+
+                    b.ToTable("Meetings");
                 });
 
             modelBuilder.Entity("OnHoly.Web.Data.Entities.Profession", b =>

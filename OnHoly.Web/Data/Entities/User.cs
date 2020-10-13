@@ -30,7 +30,7 @@ namespace OnHoly.Web.Data.Entities
         public string Address { get; set; }
 
         [Display(Name = "Image")]
-        public Guid ImageId { get; set; }    //TODO: Change for the correct path    
+        public Guid ImageId { get; set; }  
 
         [Display(Name = "Image")]
         public string ImageFullPath => ImageId == Guid.Empty

@@ -20,7 +20,9 @@ namespace OnHoly.Web.Controllers
         public async Task<IActionResult> Index()
         {
 
-            return NotFound();
+            return View(await _context.Meetings
+                 .Include(c => c.Assistances)
+                 .ToListAsync());
         }
 
         public async Task<IActionResult> Details(int? id)
