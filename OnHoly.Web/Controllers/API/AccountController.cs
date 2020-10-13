@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using OnHoly.Common.Enums;
@@ -336,6 +337,15 @@ namespace OnHoly.Web.Controllers.API
             }
 
             return Ok(new Response { IsSuccess = true });
+        }
+        [HttpGet]
+        [Route("UsersList")]
+        public IActionResult GetUsersList()
+        {
+            return Ok(_context.Users
+                 .Include(u => u.Church)
+                 .Include(u => u.Profession)
+                 .Include(u => u.Assistances));
         }
 
     }

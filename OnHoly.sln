@@ -3,9 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.30413.136
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnHoly.Common", "OnHoly.Common\OnHoly.Common.csproj", "{7F136D2E-A58B-4394-80E2-F1675D01E7F9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnHoly.Common", "OnHoly.Common\OnHoly.Common.csproj", "{7F136D2E-A58B-4394-80E2-F1675D01E7F9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnHoly.Web", "OnHoly.Web\OnHoly.Web.csproj", "{BBB9D1E4-8B6B-4DD9-A0CA-434D212B0E56}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnHoly.Web", "OnHoly.Web\OnHoly.Web.csproj", "{BBB9D1E4-8B6B-4DD9-A0CA-434D212B0E56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnHoly.Prism", "OnHoly.Prism\OnHoly.Prism\OnHoly.Prism.csproj", "{9EBD853C-7735-43A2-935F-6A3886072B50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnHoly.Prism.Android", "OnHoly.Prism\OnHoly.Prism.Android\OnHoly.Prism.Android.csproj", "{B9309F03-5403-48B6-8AC6-6B4C57443B90}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,16 @@ Global
 		{BBB9D1E4-8B6B-4DD9-A0CA-434D212B0E56}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BBB9D1E4-8B6B-4DD9-A0CA-434D212B0E56}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BBB9D1E4-8B6B-4DD9-A0CA-434D212B0E56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9EBD853C-7735-43A2-935F-6A3886072B50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9EBD853C-7735-43A2-935F-6A3886072B50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9EBD853C-7735-43A2-935F-6A3886072B50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9EBD853C-7735-43A2-935F-6A3886072B50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B9309F03-5403-48B6-8AC6-6B4C57443B90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9309F03-5403-48B6-8AC6-6B4C57443B90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9309F03-5403-48B6-8AC6-6B4C57443B90}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B9309F03-5403-48B6-8AC6-6B4C57443B90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9309F03-5403-48B6-8AC6-6B4C57443B90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B9309F03-5403-48B6-8AC6-6B4C57443B90}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
