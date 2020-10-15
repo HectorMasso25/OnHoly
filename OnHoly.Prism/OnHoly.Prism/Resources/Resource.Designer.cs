@@ -792,9 +792,9 @@ namespace OnHoly.Prism.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Search a Member....
         /// </summary>
-        public static string SearchMemeber {
+        public static string SearchMember {
             get {
-                return ResourceManager.GetString("SearchMemeber", resourceCulture);
+                return ResourceManager.GetString("SearchMember", resourceCulture);
             }
         }
     }

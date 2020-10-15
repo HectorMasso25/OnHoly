@@ -72,6 +72,7 @@
     <PackageReference Include="Prism.DryIoc.Forms" Version="7.2.0.1422" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Implementations\Localize.cs" />
     <Compile Include="MainApplication.cs" />
     <Compile Include="MainActivity.cs" />
     <Compile Include="SplashActivity.cs" />
@@ -113,6 +114,10 @@
     <AndroidResource Include="Resources\values\strings.xml" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\OnHoly.Common\OnHoly.Common.csproj">
+      <Project>{7F136D2E-A58B-4394-80E2-F1675D01E7F9}</Project>
+      <Name>OnHoly.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\OnHoly.Prism\OnHoly.Prism.csproj">
       <Project>{A682884C-CB44-4A89-B752-27BB634E0ABE}</Project>
       <Name>OnHoly.Prism</Name>

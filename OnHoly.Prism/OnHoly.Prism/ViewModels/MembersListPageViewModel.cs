@@ -1,5 +1,6 @@
 ﻿using OnHoly.Common.Responses;
 using OnHoly.Common.Services;
+using OnHoly.Prism.Helpers;
 using Prism.Commands;
 using Prism.Navigation;
 using System.Collections.Generic;
@@ -16,8 +17,8 @@ namespace OnHoly.Prism.ViewModels
         private readonly IApiService _apiService;
         private ObservableCollection<UserResponse> _members;
         private bool _isRunning;
-        private string _search; 
-        private List<UserResponse> _myMembers; 
+        private string _search;
+        private List<UserResponse> _myMembers;
         private DelegateCommand _searchCommand;
 
         public MembersListPageViewModel(INavigationService navigationService, IApiService apiService)
@@ -25,19 +26,19 @@ namespace OnHoly.Prism.ViewModels
         {
             _navigationService = navigationService;
             _apiService = apiService;
-            Title = "Members";
+            Title = Languages.Members;
             LoadMembersAsync();
         }
 
         public DelegateCommand SearchCommand => _searchCommand ?? (_searchCommand = new DelegateCommand(ShowMembers));
 
-        public string Search 
-        { 
-            get => _search; set 
-            { 
+        public string Search
+        {
+            get => _search; set
+            {
                 SetProperty(ref _search, value);
-                ShowMembers(); 
-            } 
+                ShowMembers();
+            }
         }
         public bool IsRunning
         {
@@ -53,7 +54,7 @@ namespace OnHoly.Prism.ViewModels
         {
             if (Connectivity.NetworkAccess != NetworkAccess.Internet)
             {
-                await App.Current.MainPage.DisplayAlert("Error", "Check the internet connection.", "Accept");
+                await App.Current.MainPage.DisplayAlert(Languages.Error, Languages.ConnectionError, Languages.Accept);
                 return;
             }
             IsRunning = true;
@@ -62,7 +63,7 @@ namespace OnHoly.Prism.ViewModels
             IsRunning = false;
             if (!response.IsSuccess)
             {
-                await App.Current.MainPage.DisplayAlert("Error", response.Message, "Accept");
+                await App.Current.MainPage.DisplayAlert(Languages.Error, response.Message, Languages.Accept);
                 return;
             }
 
@@ -70,16 +71,16 @@ namespace OnHoly.Prism.ViewModels
             ShowMembers();
 
         }
-        private void ShowMembers() 
-        { 
-            if (string.IsNullOrEmpty(Search)) 
+        private void ShowMembers()
+        {
+            if (string.IsNullOrEmpty(Search))
             {
                 Members = new ObservableCollection<UserResponse>(_myMembers);
-            } 
-            else 
+            }
+            else
             {
-                Members = new ObservableCollection<UserResponse>(_myMembers.Where(u => u.FirstName.ToLower().Contains(Search.ToLower()))); 
-            } 
+                Members = new ObservableCollection<UserResponse>(_myMembers.Where(u => u.FirstName.ToLower().Contains(Search.ToLower())));
+            }
         }
     }
 }
