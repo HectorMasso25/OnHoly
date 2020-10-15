@@ -3,7 +3,6 @@ using Plugin.Settings.Abstractions;
 
 namespace OnHoly.Common.Helpers
 {
-    //TODO CHECK PLUGIN
     public static class Settings
     {
         private const string _token = "token";

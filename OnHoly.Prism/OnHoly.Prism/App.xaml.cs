@@ -1,10 +1,11 @@
-using Prism;
+﻿using Prism;
 using Prism.Ioc;
 using OnHoly.Prism.ViewModels;
 using OnHoly.Prism.Views;
 using Xamarin.Essentials.Interfaces;
 using Xamarin.Essentials.Implementation;
 using Xamarin.Forms;
+using OnHoly.Common.Services;
 
 namespace OnHoly.Prism
 {
@@ -19,15 +20,16 @@ namespace OnHoly.Prism
         {
             InitializeComponent();
 
-            await NavigationService.NavigateAsync("NavigationPage/MainPage");
+            await NavigationService.NavigateAsync("NavigationPage/MembersListPage");
         }
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
             containerRegistry.RegisterSingleton<IAppInfo, AppInfoImplementation>();
-
+            containerRegistry.Register<IApiService, ApiService>();
             containerRegistry.RegisterForNavigation<NavigationPage>();
             containerRegistry.RegisterForNavigation<MainPage, MainPageViewModel>();
+            containerRegistry.RegisterForNavigation<MembersListPage, MembersListPageViewModel>();
         }
     }
 }
