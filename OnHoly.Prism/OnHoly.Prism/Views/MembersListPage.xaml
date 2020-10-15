@@ -40,14 +40,14 @@
                                                     WidthRequest="100"/>
                         <StackLayout Grid.Column="1"                                     
                                      VerticalOptions="Center">
-                            <Label Text="{Binding FirstName} {Binding LastName}"
+                                <Label Text="{Binding FullName}"
                                    FontAttributes="Bold"                                   
                                    FontSize="Medium"                                 
                                    LineBreakMode="TailTruncation" />
-                            <Label Text="{Binding Email}"   
+                                <Label Text="{Binding Email}"   
                                    LineBreakMode="TailTruncation"                 
                                    FontAttributes="Italic"/>
-                            <Label Text="{Binding PhoneNumber}"   
+                                <Label Text="{Binding PhoneNumber}"   
                                    LineBreakMode="TailTruncation"                 
                                    FontAttributes="Italic"/>
                         </StackLayout>
@@ -58,7 +58,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
          </StackLayout>
-        <busyindicator:SfBusyIndicator AnimationType="None"                                       
+        <busyindicator:SfBusyIndicator AnimationType="Cupertino"                                       
                                        AbsoluteLayout.LayoutBounds=".5,.5,.5,.5" 
                                        AbsoluteLayout.LayoutFlags="All"                
                                        BackgroundColor="Silver"    

@@ -7,7 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnHoly.Common", "OnHoly.Com
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnHoly.Web", "OnHoly.Web\OnHoly.Web.csproj", "{BBB9D1E4-8B6B-4DD9-A0CA-434D212B0E56}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnHoly.Prism", "OnHoly.Prism\OnHoly.Prism\OnHoly.Prism.csproj", "{9EBD853C-7735-43A2-935F-6A3886072B50}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnHoly.Prism", "OnHoly.Prism\OnHoly.Prism\OnHoly.Prism.csproj", "{9EBD853C-7735-43A2-935F-6A3886072B50}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnHoly.Prism.Android", "OnHoly.Prism\OnHoly.Prism.Android\OnHoly.Prism.Android.csproj", "{B9309F03-5403-48B6-8AC6-6B4C57443B90}"
 EndProject
@@ -40,6 +40,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
+		RESX_PrefixTranslations = False
 		SolutionGuid = {4A1A5F23-6F63-431E-96C1-93EDF984C557}
 	EndGlobalSection
 EndGlobal
