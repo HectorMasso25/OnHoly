@@ -6,6 +6,7 @@ using Xamarin.Essentials.Interfaces;
 using Xamarin.Essentials.Implementation;
 using Xamarin.Forms;
 using OnHoly.Common.Services;
+using Syncfusion.Licensing;
 
 namespace OnHoly.Prism
 {
@@ -18,6 +19,7 @@ namespace OnHoly.Prism
 
         protected override async void OnInitialized()
         {
+            SyncfusionLicenseProvider.RegisterLicense("MzM1Njg3QDMxMzgyZTMzMmUzMGFTUHY1eUpocnRiQnR3QmIyU292QzRuNHk4N3ZBMjh4TWNqWUZ2SGhIeG89");
             InitializeComponent();
 
             await NavigationService.NavigateAsync("NavigationPage/MembersListPage");

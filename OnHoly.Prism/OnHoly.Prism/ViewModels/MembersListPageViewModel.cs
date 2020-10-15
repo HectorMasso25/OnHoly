@@ -1,8 +1,10 @@
 ﻿using OnHoly.Common.Responses;
 using OnHoly.Common.Services;
+using Prism.Commands;
 using Prism.Navigation;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using Xamarin.Essentials;
 
 
@@ -10,40 +12,74 @@ namespace OnHoly.Prism.ViewModels
 {
     public class MembersListPageViewModel : ViewModelBase
     {
-        private readonly INavigationService _navigationService; 
-        private readonly IApiService _apiService; 
-        private ObservableCollection<UserResponse> _members; 
-        public MembersListPageViewModel(INavigationService navigationService, IApiService apiService) 
+        private readonly INavigationService _navigationService;
+        private readonly IApiService _apiService;
+        private ObservableCollection<UserResponse> _members;
+        private bool _isRunning;
+        private string _search; 
+        private List<UserResponse> _myMembers; 
+        private DelegateCommand _searchCommand;
+
+        public MembersListPageViewModel(INavigationService navigationService, IApiService apiService)
             : base(navigationService)
         {
-                    _navigationService = navigationService;
-                   _apiService = apiService; 
-                    Title = "Members"; 
-                    LoadMembersAsync();
+            _navigationService = navigationService;
+            _apiService = apiService;
+            Title = "Members";
+            LoadMembersAsync();
         }
-        public ObservableCollection<UserResponse> Members 
+
+        public DelegateCommand SearchCommand => _searchCommand ?? (_searchCommand = new DelegateCommand(ShowMembers));
+
+        public string Search 
         { 
-            get => _members; 
-            set => SetProperty(ref _members, value); 
-        }
-        private async void LoadMembersAsync() 
-        { 
-            if (Connectivity.NetworkAccess != NetworkAccess.Internet) 
+            get => _search; set 
             { 
-                await App.Current.MainPage.DisplayAlert("Error", "Check the internet connection.", "Accept"); 
-                return; 
+                SetProperty(ref _search, value);
+                ShowMembers(); 
             } 
-            string url = App.Current.Resources["UrlAPI"].ToString(); 
+        }
+        public bool IsRunning
+        {
+            get => _isRunning;
+            set => SetProperty(ref _isRunning, value);
+        }
+        public ObservableCollection<UserResponse> Members
+        {
+            get => _members;
+            set => SetProperty(ref _members, value);
+        }
+        private async void LoadMembersAsync()
+        {
+            if (Connectivity.NetworkAccess != NetworkAccess.Internet)
+            {
+                await App.Current.MainPage.DisplayAlert("Error", "Check the internet connection.", "Accept");
+                return;
+            }
+            IsRunning = true;
+            string url = App.Current.Resources["UrlAPI"].ToString();
             Response response = await _apiService.GetListAsync<UserResponse>(url, "/api", "/Account/UsersList");
-            
-            if (!response.IsSuccess) 
-            { 
-                await App.Current.MainPage.DisplayAlert("Error", response.Message, "Accept"); 
-                return; 
+            IsRunning = false;
+            if (!response.IsSuccess)
+            {
+                await App.Current.MainPage.DisplayAlert("Error", response.Message, "Accept");
+                return;
+            }
+
+            _myMembers = (List<UserResponse>)response.Result;
+            ShowMembers();
+
+        }
+        private void ShowMembers() 
+        { 
+            if (string.IsNullOrEmpty(Search)) 
+            {
+                Members = new ObservableCollection<UserResponse>(_myMembers);
             } 
-            
-            List<UserResponse> myMembers = (List<UserResponse>)response.Result; 
-            Members = new ObservableCollection<UserResponse>(myMembers); 
+            else 
+            {
+                Members = new ObservableCollection<UserResponse>(_myMembers.Where(u => u.FirstName.ToLower().Contains(Search.ToLower()))); 
+            } 
         }
     }
 }
