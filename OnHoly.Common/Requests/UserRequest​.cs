@@ -21,6 +21,8 @@ namespace OnHoly.Common.Requests
         public string Password { get; set; }
         [Required]
         public int ChurchId { get; set; }
+        [Required]
+        public int ProfessionId { get; set; }
         public byte[] ImageArray { get; set; }
 
         public string PasswordConfirm { get; set; }

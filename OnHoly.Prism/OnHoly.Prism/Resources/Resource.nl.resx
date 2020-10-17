@@ -363,4 +363,13 @@
   <data name="Meetings" xml:space="preserve">
     <value>Vergaderingen.</value>
   </data>
+  <data name="ProfessionError" xml:space="preserve">
+    <value>U moet een beroep selecteren.</value>
+  </data>
+  <data name="ProfessionPlaceHolder" xml:space="preserve">
+    <value>Selecteer je beroep...</value>
+  </data>
+  <data name="Error006" xml:space="preserve">
+    <value>Beroep niet gevonden.</value>
+  </data>
 </root>

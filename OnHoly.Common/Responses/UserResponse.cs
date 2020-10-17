@@ -18,6 +18,7 @@ namespace OnHoly.Common.Responses
             : $"https://onholy.blob.core.windows.net/users/{ImageId}";
         public UserType UserType { get; set; }
         public ChurchResponse Church { get; set; }
+        public ProfessionResponse Profession { get; set; }
         public string FullName => $"{FirstName} {LastName}";
         public string FullNameWithDocument => $"{FirstName} {LastName} - {Document}";
     }

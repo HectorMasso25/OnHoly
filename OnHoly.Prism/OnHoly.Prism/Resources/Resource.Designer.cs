@@ -403,6 +403,15 @@ namespace OnHoly.Prism.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Profession no found..
+        /// </summary>
+        public static string Error006 {
+            get {
+                return ResourceManager.GetString("Error006", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to First name.
         /// </summary>
         public static string FirstName {
@@ -741,6 +750,24 @@ namespace OnHoly.Prism.Resources {
         public static string Profession {
             get {
                 return ResourceManager.GetString("Profession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You must select a Profession..
+        /// </summary>
+        public static string ProfessionError {
+            get {
+                return ResourceManager.GetString("ProfessionError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select your Profession....
+        /// </summary>
+        public static string ProfessionPlaceHolder {
+            get {
+                return ResourceManager.GetString("ProfessionPlaceHolder", resourceCulture);
             }
         }
         

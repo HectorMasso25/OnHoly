@@ -144,7 +144,17 @@ namespace OnHoly.Web.Controllers.API
                         Message = "Error004"
                     });
             }
+            Profession profession = await _context.Professions.FindAsync(request.ProfessionId);
 
+            if (church == null)
+            {
+                return BadRequest(
+                    new Response
+                    {
+                        IsSuccess = false,
+                        Message = "Error006"
+                    });
+            }
             Guid imageId = Guid.Empty;
 
             if (request.ImageArray != null)
@@ -163,8 +173,9 @@ namespace OnHoly.Web.Controllers.API
                 UserName = request.Email,
                 ImageId = imageId,
                 UserType = UserType.Member,
-                Church = church
-            };
+                Church = church,
+                Profession = profession
+        };
 
             IdentityResult result = await _userHelper.AddUserAsync(user, request.Password);
 
@@ -277,7 +288,16 @@ namespace OnHoly.Web.Controllers.API
                         Message = "Error004"
                     });
             }
-
+            Profession profession = await _context.Professions.FindAsync(request.ProfessionId);
+            if (profession == null)
+            {
+                return BadRequest(
+                    new Response
+                    {
+                        IsSuccess = false,
+                        Message = "Error006"
+                    });
+            }
             Guid imageId = user.ImageId;
 
             if (request.ImageArray != null)
@@ -290,6 +310,7 @@ namespace OnHoly.Web.Controllers.API
             user.PhoneNumber = request.Phone;
             user.Document = request.Document;
             user.Church = church;
+            user.Profession = profession;
             user.ImageId = imageId;
             IdentityResult respose = await _userHelper.UpdateUserAsync(user);
 

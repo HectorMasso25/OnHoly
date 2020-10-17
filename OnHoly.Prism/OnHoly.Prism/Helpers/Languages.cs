@@ -22,6 +22,7 @@ namespace OnHoly.Prism.Helpers
         public static string SearchMember => Resource.SearchMember;
         public static string Name => Resource.Name;
         public static string Profession => Resource.Profession;
+        public static string ProfessionError => Resource.ProfessionError;
         public static string Member => Resource.Member;
         public static string Members => Resource.Members;
         public static string Login => Resource.Login;
@@ -98,6 +99,9 @@ namespace OnHoly.Prism.Helpers
 
         public static string Meeting => Resource.Meeting;
         public static string Meetings => Resource.Meetings;
+        public static string ProfessionPlaceHolder => Resource.ProfessionPlaceHolder;
+        public static string Error006 => Resource.Error006;
+
 
 
     }

@@ -363,4 +363,13 @@
   <data name="Meetings" xml:space="preserve">
     <value>Meetings.</value>
   </data>
+  <data name="ProfessionError" xml:space="preserve">
+    <value>You must select a Profession.</value>
+  </data>
+  <data name="ProfessionPlaceHolder" xml:space="preserve">
+    <value>Select your Profession...</value>
+  </data>
+  <data name="Error006" xml:space="preserve">
+    <value>Profession no found.</value>
+  </data>
 </root>
