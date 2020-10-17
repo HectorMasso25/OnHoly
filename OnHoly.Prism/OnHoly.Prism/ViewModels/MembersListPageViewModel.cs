@@ -1,4 +1,6 @@
-﻿using OnHoly.Common.Responses;
+﻿using Newtonsoft.Json;
+using OnHoly.Common.Helpers;
+using OnHoly.Common.Responses;
 using OnHoly.Common.Services;
 using OnHoly.Prism.Helpers;
 using Prism.Commands;
@@ -15,6 +17,7 @@ namespace OnHoly.Prism.ViewModels
     {
         private readonly INavigationService _navigationService;
         private readonly IApiService _apiService;
+        private UserResponse _user;
         private ObservableCollection<UserResponse> _members;
         private bool _isRunning;
         private string _search;
@@ -26,8 +29,16 @@ namespace OnHoly.Prism.ViewModels
         {
             _navigationService = navigationService;
             _apiService = apiService;
+            TokenResponse token = JsonConvert.DeserializeObject<TokenResponse>(Settings.Token);
+            User = token.User;
             Title = Languages.Members;
             LoadMembersAsync();
+        }
+
+        public UserResponse User
+        {
+            get => _user;
+            set => SetProperty(ref _user, value);
         }
 
         public DelegateCommand SearchCommand => _searchCommand ?? (_searchCommand = new DelegateCommand(ShowMembers));
@@ -75,7 +86,7 @@ namespace OnHoly.Prism.ViewModels
         {
             if (string.IsNullOrEmpty(Search))
             {
-                Members = new ObservableCollection<UserResponse>(_myMembers);
+                Members = new ObservableCollection<UserResponse>(_myMembers.Where(u=>u.Church.Id.ToString() == User.Church.Id.ToString()));
             }
             else
             {

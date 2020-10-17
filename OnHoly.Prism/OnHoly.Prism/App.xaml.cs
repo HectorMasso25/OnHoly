@@ -24,7 +24,7 @@ namespace OnHoly.Prism
             SyncfusionLicenseProvider.RegisterLicense("MzM1Njg3QDMxMzgyZTMzMmUzMGFTUHY1eUpocnRiQnR3QmIyU292QzRuNHk4N3ZBMjh4TWNqWUZ2SGhIeG89");
             InitializeComponent();
 
-            await NavigationService.NavigateAsync($"{nameof(OnHolyMasterDetailPage)}/NavigationPage/{nameof(LoginPage)}");
+            await NavigationService.NavigateAsync($"{nameof(OnHolyMasterDetailPage)}/NavigationPage/{nameof(MainPage)}");
         }
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
