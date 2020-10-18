@@ -1,8 +1,10 @@
 ﻿using Newtonsoft.Json;
+using OnHoly.Common.Models;
 using OnHoly.Common.Requests;
 using OnHoly.Common.Responses;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -272,8 +274,40 @@ namespace OnHoly.Common.Services
                 };
             }
         }
-    
 
+        public async Task<Stream> GetPictureAsync(string urlBase, string servicePrefix)
+        {
+            try
+            {
+                HttpClient client = new HttpClient { BaseAddress = new Uri(urlBase), }; string url = $"{servicePrefix}";
+                HttpResponseMessage response = await client.GetAsync(url); Stream stream = await response.Content.ReadAsStreamAsync(); if (!response.IsSuccessStatusCode) { return null; }
+                return stream;
+            }
+            catch { return null; }
+        }
+        public async Task<RandomUsers> GetRandomUser(string urlBase, string servicePrefix) 
+        { 
+            try 
+            { 
+                HttpClient client = 
+                    new HttpClient 
+                    { 
+                    BaseAddress = new Uri(urlBase), 
+                    }; 
+                string url = $"{servicePrefix}"; 
+                HttpResponseMessage response = await client.GetAsync(url); 
+                string result = await response.Content.ReadAsStringAsync(); 
+                if (!response.IsSuccessStatusCode) 
+                { 
+                    return null; 
+                } 
+                return JsonConvert.DeserializeObject<RandomUsers>(result); 
+            } 
+            catch
+            { 
+                return null; 
+            } 
+        }
         public async Task<Response> PostMeeting(string urlBase, string servicePrefix, string controller, string token, MeetingRequest meetingRequest)
         {
             try

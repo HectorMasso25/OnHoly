@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using OnHoly.Common.Services;
 using OnHoly.Web.Data;
 using OnHoly.Web.Data.Entities;
 using OnHoly.Web.Helpers;
@@ -76,6 +77,7 @@ namespace OnHoly.Web
             services.AddScoped<IUserHelper, UserHelper>();
             services.AddScoped<IMailHelper, MailHelper>();
             services.AddScoped<IConverterHelper, ConverterHelper>();
+            services.AddScoped<IApiService, ApiService>();
 
 
 
