@@ -144,11 +144,14 @@ namespace OnHoly.Web.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Id")
+                        .IsUnique();
+
                     b.HasIndex("MeetingId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Assistance");
+                    b.ToTable("Assistances");
                 });
 
             modelBuilder.Entity("OnHoly.Web.Data.Entities.Camp", b =>

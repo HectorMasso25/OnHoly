@@ -226,6 +226,100 @@ namespace OnHoly.Common.Services
                 };
             }
         }
+
+        public async Task<Response> GetMeeting(string urlBase, string servicePrefix, string controller, string token)
+        {
+            try
+            {
+               
+
+                
+
+                HttpClient client = new HttpClient
+                {
+                    BaseAddress = new Uri(urlBase)
+                };
+
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", token);
+
+                string url = $"{servicePrefix}{controller}";
+
+                HttpResponseMessage response = await client.GetAsync(url);
+
+                string result = await response.Content.ReadAsStringAsync();
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    return new Response
+                    {
+                        IsSuccess = false,
+                        Message = result,
+                    };
+                }
+
+                return new Response
+                {
+                    IsSuccess = true,
+                    Result = "Ok"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Response
+                {
+                    IsSuccess = false,
+                    Message = ex.Message
+                };
+            }
+        }
+    
+
+        public async Task<Response> PostMeeting(string urlBase, string servicePrefix, string controller, string token, MeetingRequest meetingRequest)
+        {
+            try
+            {
+                string request = JsonConvert.SerializeObject(meetingRequest);
+
+                StringContent content = new StringContent(request, Encoding.UTF8, "application/json");
+
+                HttpClient client = new HttpClient
+                {
+                    BaseAddress = new Uri(urlBase)
+                };
+
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", token);
+
+                string url = $"{servicePrefix}{controller}";
+
+                HttpResponseMessage response = await client.PostAsync(url, content);
+
+                string result = await response.Content.ReadAsStringAsync();
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    return new Response
+                    {
+                        IsSuccess = false,
+                        Message = result,
+                    };
+                }
+                MeetingResponse meeting = JsonConvert.DeserializeObject<MeetingResponse>(result);
+
+                return new Response
+                {
+                    IsSuccess = true,
+                    Result = meeting
+                };
+            }
+            catch (Exception ex)
+            {
+                return new Response
+                {
+                    IsSuccess = false,
+                    Message = ex.Message
+                };
+            }
+        }
     }
 }
 

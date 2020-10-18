@@ -44,6 +44,9 @@ namespace OnHoly.Prism
             containerRegistry.RegisterForNavigation<RecoverPasswordPage, RecoverPasswordPageViewModel>();
             containerRegistry.RegisterForNavigation<RegisterPage, RegisterPageViewModel>();
             containerRegistry.RegisterForNavigation<ModifyUserPage, ModifyUserPageViewModel>();
+            containerRegistry.RegisterForNavigation<MeetingsPage, MeetingsPageViewModel>();
+            containerRegistry.RegisterForNavigation<AssistencePage, AssistencePageViewModel>();
+            containerRegistry.RegisterForNavigation<AddMeeting, AddMeetingViewModel>();
         }
     }
 }

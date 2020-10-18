@@ -20,6 +20,9 @@ namespace OnHoly.Web.Data
 
         public DbSet<Meeting> Meetings { get; set; }
 
+        public DbSet<Assistance> Assistances { get; set; }
+
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -45,6 +48,10 @@ namespace OnHoly.Web.Data
             modelBuilder.Entity<Profession>()
             .HasIndex(t => t.Name)
             .IsUnique();
+
+            modelBuilder.Entity<Assistance>()
+           .HasIndex(t => t.Id)
+           .IsUnique();
 
             modelBuilder.Entity<Meeting>(mt =>
             {

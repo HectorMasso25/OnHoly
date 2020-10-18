@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OnHoly.Web.Data;
@@ -9,6 +10,7 @@ using OnHoly.Web.Data.Entities;
 
 namespace OnHoly.Web.Controllers
 {
+    [Authorize(Roles = "Teacher,Member")]
     public class MeetingsController : Controller
     {
         private readonly DataContext _context;

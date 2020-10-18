@@ -75,6 +75,8 @@ namespace OnHoly.Web
             services.AddScoped<ICombosHelper, CombosHelper>();
             services.AddScoped<IUserHelper, UserHelper>();
             services.AddScoped<IMailHelper, MailHelper>();
+            services.AddScoped<IConverterHelper, ConverterHelper>();
+
 
 
 

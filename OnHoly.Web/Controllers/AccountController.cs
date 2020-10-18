@@ -253,13 +253,13 @@ namespace OnHoly.Web.Controllers
             return View(model);
         }
 
-        public IActionResult ChangePassword()
+        public IActionResult ChangePasswordMVC()
         {
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        public async Task<IActionResult> ChangePasswordMVC(ChangePasswordViewModel model)
         {
             if (ModelState.IsValid)
 
@@ -286,12 +286,12 @@ namespace OnHoly.Web.Controllers
             }
             return View(model);
         }
-        public IActionResult RecoverPassword()
+        public IActionResult RecoverPasswordMVC()
         {
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> RecoverPassword(RecoverPasswordViewModel model)
+        public async Task<IActionResult> RecoverPasswordMVC(RecoverPasswordViewModel model)
         {
             if (ModelState.IsValid)
             {
@@ -339,8 +339,6 @@ namespace OnHoly.Web.Controllers
             return View(model);
         }
 
-        //TODO corregir esta autorización
-
         [HttpGet]
         public async Task<ActionResult> MembersList()
         {
@@ -367,7 +365,7 @@ namespace OnHoly.Web.Controllers
             }
         }
 
-       //TODO corregir autorizacion
+        [Authorize(Roles = "Teacher,Admin")]
         [HttpGet]
         public async Task<ActionResult> TeachersList()
         {
@@ -378,7 +376,8 @@ namespace OnHoly.Web.Controllers
                 .Include(p => p.Profession).Where(d => d.UserType == UserType.Teacher)
                 .ToListAsync());
         }
-        //TODO corregir autorizacion
+
+        [Authorize(Roles = "Teacher,Admin")]
         [HttpGet]
         public IActionResult CreateTeachers()
         {
@@ -392,6 +391,7 @@ namespace OnHoly.Web.Controllers
             return View(model);
         }
 
+        [Authorize(Roles = "Teacher,Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateTeachers(AddUserViewModel model)

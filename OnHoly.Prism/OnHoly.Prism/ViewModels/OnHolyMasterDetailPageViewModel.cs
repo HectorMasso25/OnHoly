@@ -89,7 +89,7 @@ namespace OnHoly.Prism.ViewModels
                         new Menu
                         {
                             Icon = "ic_action_playlist_add_check",
-                            PageName = $"{nameof(MainPage)}",
+                            PageName = $"{nameof(MeetingsPage)}",
                             Title = Languages.Meetings,
                             IsLoginRequired = true
 
