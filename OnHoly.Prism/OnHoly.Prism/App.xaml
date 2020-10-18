@@ -12,10 +12,10 @@
 
             <!-- Colors -->
             <Color x:Key="ColorBackground">#D9D9D9</Color>
-            <Color x:Key="ColorPrimary">#0029FA</Color>
-            <Color x:Key="ColorSecondary">#3D3D3D</Color>
-            <Color x:Key="ColorDanger">#FFFF05</Color>
-            <Color x:Key="ColorAccent">#8D07F6</Color>
+            <Color x:Key="ColorPrimary">#D10A15</Color>
+            <Color x:Key="ColorSecondary">#092B8A</Color>
+            <Color x:Key="ColorDanger">#051C59</Color>
+            <Color x:Key="ColorAccent">#FFFE1A</Color>
             <Color x:Key="ColorFont">#0D0D0D</Color>
             <Color x:Key="ColorFontInverse">#D9D9D9</Color>
 

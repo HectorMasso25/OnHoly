@@ -19,7 +19,7 @@
                 <StackLayout>
                     <Image HeightRequest="150"
                            Margin="20"
-                           Source="onsale"/>
+                           Source="OnHoly"/>
                     <StackLayout VerticalOptions="CenterAndExpand">
                         <inputLayout:SfTextInputLayout Hint="{i18n:Translate Email}"
                                                        ContainerType="Outlined">
@@ -56,7 +56,7 @@
                         Style="{StaticResource DangerButton}"/>
             </StackLayout>
         </StackLayout>
-        <busyindicator:SfBusyIndicator AnimationType="Gear"
+        <busyindicator:SfBusyIndicator AnimationType="Cupertino"
                                        AbsoluteLayout.LayoutBounds=".5,.5,.5,.5"
                                        AbsoluteLayout.LayoutFlags="All"
                                        BackgroundColor="{StaticResource ColorAccent}"
